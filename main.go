@@ -5,13 +5,12 @@ import (
 	"log"
 	"net/http"
 	"os/exec"
-	"time"
 )
 
 func main() {
 	http.HandleFunc("/", handleRoot)
 	http.HandleFunc("/image", handleImage)
-	
+
 	fmt.Println("Server starting on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
@@ -40,15 +39,15 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 
 func handleImage(w http.ResponseWriter, r *http.Request) {
 	// Capture image from webcam using ffmpeg
-	cmd := exec.Command("ffmpeg", "-f", "video4linux2", "-i", "/dev/video0", 
+	cmd := exec.Command("ffmpeg", "-f", "video4linux2", "-i", "/dev/video0",
 		"-vframes", "1", "-f", "mjpeg", "pipe:1")
-	
+
 	out, err := cmd.Output()
 	if err != nil {
 		http.Error(w, "Failed to capture image", http.StatusInternalServerError)
 		return
 	}
-	
+
 	w.Header().Set("Content-Type", "image/jpeg")
 	w.Write(out)
 }
