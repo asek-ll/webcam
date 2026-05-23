@@ -24,11 +24,11 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 </head>
 <body>
     <h1>Current Webcam Image</h1>
-    <img id="webcam" src="/image" alt="Webcam Image" style="max-width: 100%; height: auto;">
+    <img id="webcam" src="/webcam/image" alt="Webcam Image" style="max-width: 100%; height: auto;">
     <script>
         setInterval(function() {
-            document.getElementById('webcam').src = '/image?t=' + new Date().getTime();
-        }, 1000);
+            document.getElementById('webcam').src = '/webcam/image?t=' + new Date().getTime();
+        }, 10000);
     </script>
 </body>
 </html>

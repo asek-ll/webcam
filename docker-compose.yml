@@ -1,0 +1,19 @@
+---
+networks:
+  homeserv:
+    name: homeserv
+
+services:
+  webcam:
+    hostname: webcam
+    build: .
+    ports:
+      - "8080:8080"
+    devices:
+      - "/dev/video0:/dev/video0"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+
+    networks:
+      - homeserv
